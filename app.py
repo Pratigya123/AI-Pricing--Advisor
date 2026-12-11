@@ -3,8 +3,7 @@ import pandas as pd
 from google import genai
 
 st.title("AI Pricing Advisor")
-df = pd.read_csv("https://docs.google.com/spreadsheets/d/e/2PACX-1vRBPT2ZKfqmOTvlkvoKbsBbcC8VbfeIDB7IvKKsqu8ubrSRAAuIOAMu34pDkIDXH5lz-rQEXmiYmCk4/pub?gid=0&single=true&output=csv
-")
+df = pd.read_csv("https://docs.google.com/spreadsheets/d/e/2PACX-1vRBPT2ZKfqmOTvlkvoKbsBbcC8VbfeIDB7IvKKsqu8ubrSRAAuIOAMu34pDkIDXH5lz-rQEXmiYmCk4/pub?gid=0&single=true&output=csv")
 df = df.dropna(subset=["Model_Name"])
 
 st.dataframe(df.drop(columns=["AI_Rationale"], errors="ignore"))
@@ -21,7 +20,3 @@ try:
     st.info(res.text)
 except Exception as e:
     st.error(f"Gemini Details: {e}")
-
-
-
-
