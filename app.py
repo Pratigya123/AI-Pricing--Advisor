@@ -12,10 +12,5 @@ st.dataframe(df[["SKU", "Model_Name", "Our_Price", "Lowest_In_Stock", "Recommend
 
 st.subheader("Price Comparison (INR)")
 st.bar_chart(df.set_index("SKU")[["Our_Price", "Amazon_Price", "Reliance_Price", "Croma_Price", "Recommended_Price"]])
-Use code with caution.
-3. Replace PASTE_YOUR_PUBLISHED_CSV_LINK_HERE with your Google Sheet CSV link (keep the " " quotation marks around it).
-4. Click Commit changes... → Commit changes.
-Switch back to your Streamlit tab—it will refresh in 15 seconds and show your finished dashboard!
-Reply "It's live!" once you commit those changes and see your dashboard appear—or paste any message if anything else pops up on Streamlit!
-Try without personalization
+
 
