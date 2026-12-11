@@ -3,7 +3,8 @@ import pandas as pd
 from google import genai
 
 st.title("AI Pricing Advisor")
-df = pd.read_csv("YOUR_GOOGLE_SHEET_CSV_URL")
+df = pd.read_csv("https://docs.google.com/spreadsheets/d/e/2PACX-1vRBPT2ZKfqmOTvlkvoKbsBbcC8VbfeIDB7IvKKsqu8ubrSRAAuIOAMu34pDkIDXH5lz-rQEXmiYmCk4/pub?gid=0&single=true&output=csv
+")
 
 st.dataframe(df)
 st.bar_chart(df.set_index(df.columns[0]).select_dtypes("number"))
