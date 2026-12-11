@@ -1,16 +1,18 @@
-import streamlit as st
+mport streamlit as st
 import pandas as pd
+import requests
 
-st.set_page_config(page_title="AI Pricing Advisor", layout="wide")
-st.title("🏷️ AI Pricing Advisor — Delhi NCR")
+st.title("AI Pricing Advisor")
+df = pd.read_csv("YOUR_GOOGLE_SHEET_CSV_URL")
 
-CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBPT2ZKfqmOTvlkvoKbsBbcC8VbfeIDB7IvKKsqu8ubrSRAAuIOAMu34pDkIDXH5lz-rQEXmiYmCk4/pub?gid=0&single=true&output=csv"
+st.dataframe(df)
+st.bar_chart(df.set_index(df.columns[0]).select_dtypes("number"))
 
-df = pd.read_csv(CSV_URL)
-st.subheader("Live Competitor Prices & AI Rationales")
-st.dataframe(df[["SKU", "Model_Name", "Our_Price", "Lowest_In_Stock", "Recommended_Price", "Rule_Applied", "AI_Rationale"]], use_container_width=True)
-
-st.subheader("Price Comparison (INR)")
-st.bar_chart(df.set_index("SKU")[["Our_Price", "Amazon_Price", "Reliance_Price", "Croma_Price", "Recommended_Price"]])
-
-
+KEY = st.secrets["GEMINI_API_KEY"].strip()
+for _, row in df.iterrows():
+    r = requests.post(
+        f"https://googleapis.com{KEY}",
+        json={"contents": [{"parts": [{"text": f"Write a 2-sentence pricing rationale for: {row.to_dict()}"}]}]}
+    ).json()
+    text = r["candidates"][0]["content"]["parts"][0]["text"] if "candidates" in r else str(r)
+    st.info(f"**{row.iloc[0]}:** {text}")
