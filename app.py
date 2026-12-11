@@ -9,9 +9,12 @@ st.dataframe(df)
 st.bar_chart(df.set_index(df.columns[0]).select_dtypes("number"))
 
 KEY = st.secrets["GEMINI_API_KEY"].strip()
+ENDPOINT = "https://" + "https://googleapis.com"
+
 for _, row in df.iterrows():
     r = requests.post(
-        f"https://googleapis.com{KEY}",
+        ENDPOINT,
+        params={"key": KEY},
         json={"contents": [{"parts": [{"text": f"Write a 2-sentence pricing rationale for: {row.to_dict()}"}]}]}
     ).json()
     text = r["candidates"][0]["content"]["parts"][0]["text"] if "candidates" in r else str(r)
