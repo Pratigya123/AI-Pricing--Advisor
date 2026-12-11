@@ -4,7 +4,7 @@ import pandas as pd
 st.set_page_config(page_title="AI Pricing Advisor", layout="wide")
 st.title("🏷️ AI Pricing Advisor — Delhi NCR")
 
-CSV_URL = "https://docs.google.com/spreadsheets/d/1TfLzywKrMTh78C1iD7puLM-t1oGGU9oqJdq_7zMPiYg/edit?hl=en-GB&gid=0#gid=0"
+CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBPT2ZKfqmOTvlkvoKbsBbcC8VbfeIDB7IvKKsqu8ubrSRAAuIOAMu34pDkIDXH5lz-rQEXmiYmCk4/pub?gid=0&single=true&output=csv"
 
 df = pd.read_csv(CSV_URL)
 st.subheader("Live Competitor Prices & AI Rationales")
