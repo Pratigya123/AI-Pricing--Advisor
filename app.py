@@ -13,7 +13,7 @@ try:
     client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"].strip())
     data_str = df.drop(columns=["AI_Rationale"], errors="ignore").to_dict(orient="records")
     res = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=f"Write a crisp 2-sentence executive pricing rationale for each of these 5 SKUs:\n{data_str}"
     )
     st.subheader("Live Gemini AI Rationales")
